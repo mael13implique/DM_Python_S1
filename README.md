@@ -76,13 +76,13 @@ python scripts/visualiser.py
 streamlit run scripts/app.py
 ```
 
-##Problèmes rencontrés##
+## Problèmes rencontrés
 
 Exercice 6: utiliser "im = Image.open(r.raw)" me causais des erreur BytesIO dans l'exercice 9 au moment de la réutiliser. J'ai essayé d'installer des packages, de me faire expliquer le code par une IA, de le faire directement rédiger par ue IA mais ça n'a pas résolu le problème. J'ai donc remplacé r.raw par chemin, ce qui fonctionne également. En revanche, cela fonctionne également sans stream = True.
 
 Exercice 10: malgré de nombreuses tentatives d'introduire une boucle permettant de vérifier si les pokémon.html sont déjà téléchargés, je n'ai pas réussi. J'ai essayé de la glisser dans les fonctions, construire_df, puis dans extraire_fiche, et ainsi de suite puisque chacune de ces fonctions appelle une des précédentes. Finalement J'ai quand même rédigé la fonction au-dessus de l'exercice 2.
 
-##Déclaration usage IA##
+## Déclaration usage IA
 
 *Utilisation de vibe en local pour la création des sous-agents et des fichiers skills.*
 
@@ -110,15 +110,13 @@ prompt: "
 Comme l'indique le prompt précédent, j'ai demandé à Vibe de me proposer un rapport sur les améliorations possibles de la structure agentique. Voici un tableau des améiorations que j'ai ensuite fait appliquer.
 
                                                                                                                                                                                                                 
-  │ Fichier                              │ Changement                                                                                                                                                       │
-  │ scripts/config.py                    │ Racine des sorties paramétrable via DM1_AGENTIQUE_ROOT, défaut = config_agentique (les sorties ne sortent plus du dossier)                                       │
-  │ scripts/extraire_fiches.py           │ Nom lu via <main><h1> (fix du KeyError: 'Name'), get_text(" ", strip=True) (texte lisible, regex de génération fonctionnelle), argument n optionnel pour ne      │
-  │                                      │ retenir que les n Pokémon choisis                                                                                                                                │
-  │ scripts/couleurs.py                  │ convert("RGB") après quantize (fix du TypeError), filtre du fond blanc corrigé (min(c) > fond exclu), clés JSON en minuscules                                    │
-  │ scripts/visualiser.py                │ Génère désormais palettes.png (planche illustrations + palettes, nom fixe exigé par le skill)                                                                    │
-  │ scripts/app.py                       │ exports/ ancré sur la racine du projet au lieu du répertoire courant                                                                                             │
+  │ Fichier  | Changement                                                                                                                                                       │ scripts/config.py                    │ Racine des sorties paramétrable via DM1_AGENTIQUE_ROOT, défaut = config_agentique (les sorties ne sortent plus du dossier)                                       
+  │ scripts/extraire_fiches.py           │ Nom lu via <main><h1> (fix du KeyError: 'Name'), get_text(" ", strip=True) (texte lisible, regex de génération fonctionnelle), argument n optionnel pour ne retenir que les n Pokémon choisis 
+  │ scripts/couleurs.py                  │ convert("RGB") après quantize (fix du TypeError), filtre du fond blanc corrigé (min(c) > fond exclu), clés JSON en minuscules                                    
+  │ scripts/visualiser.py                │ Génère désormais palettes.png (planche illustrations + palettes, nom fixe exigé par le skill)                                                                    
+  │ scripts/app.py                       │ exports/ ancré sur la racine du projet au lieu du répertoire courant                                                                                             
   │ scripts/orchestrateur.py             │ Nouveau : pilote Scraper → Extracteur → AnalysteCouleurs → Visualiseur → Exporteur avec vérifications entre chaque étape 
-  │ README_AGENTIQUE.md                  │ Nouveau : description détaillée de la structure (présente dans l'arborescence d'AGENTS.md mais manquante)                                                        │
-  │ AGENTS.md                            │ Arborescence mise à jour avec orchestrateur.py                                                                                                                   │
-  │ pyproject.toml (racine DM1, hors     │ streamlit>=1.68 ajouté aux dépendances                                                                                                                           │
+  │ README_AGENTIQUE.md                  │ Nouveau : description détaillée de la structure (présente dans l'arborescence d'AGENTS.md mais manquante)                                                        
+  │ AGENTS.md                            │ Arborescence mise à jour avec orchestrateur.py                                                                                                                   
+  │ pyproject.toml (racine DM1, hors     │ streamlit>=1.68 ajouté aux dépendances                                                                                                                           
   │ config_agentique) 
