@@ -82,7 +82,7 @@ Exercice 6: utiliser "im = Image.open(r.raw)" me causais des erreur BytesIO dans
 
 Exercice 10: malgré de nombreuses tentatives d'introduire une boucle permettant de vérifier si les pokémon.html sont déjà téléchargés, je n'ai pas réussi. J'ai essayé de la glisser dans les fonctions, construire_df, puis dans extraire_fiche, et ainsi de suite puisque chacune de ces fonctions appelle une des précédentes. Finalement J'ai quand même rédigé la fonction au-dessus de l'exercice 2.
 
-**Déclaration usage IA**
+##Déclaration usage IA##
 
 *Utilisation de vibe en local pour la création des sous-agents et des fichiers skills.*
 
@@ -107,54 +107,18 @@ prompt: "
 
 *amélioration de la structure*
 
-Comme l'indique le prompt précédent, j'ai demandé à Vibe de me proposer un rapport sur les améliorations possibles de la structure agentique. Voici un tableau des amléiorations que j'ai ensuite fait appliquer.
+Comme l'indique le prompt précédent, j'ai demandé à Vibe de me proposer un rapport sur les améliorations possibles de la structure agentique. Voici un tableau des améiorations que j'ai ensuite fait appliquer.
 
                                                                                                                                                                                                                 
-  ┌──────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐   
-  │ Fichier                              │ Changement                                                                                                                                                       │   
-  ├──────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
-  │ scripts/config.py                    │ Racine des sorties paramétrable via DM1_AGENTIQUE_ROOT, défaut = config_agentique (les sorties ne sortent plus du dossier)                                       │   
-  ├──────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
-  │ scripts/extraire_fiches.py           │ Nom lu via <main><h1> (fix du KeyError: 'Name'), get_text(" ", strip=True) (texte lisible, regex de génération fonctionnelle), argument n optionnel pour ne      │   
-  │                                      │ retenir que les n Pokémon choisis                                                                                                                                │   
-  ├──────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
-  │ scripts/couleurs.py                  │ convert("RGB") après quantize (fix du TypeError), filtre du fond blanc corrigé (min(c) > fond exclu), clés JSON en minuscules                                    │   
-  ├──────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
-  │ scripts/visualiser.py                │ Génère désormais palettes.png (planche illustrations + palettes, nom fixe exigé par le skill)                                                                    │   
-  ├──────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
-  │ scripts/app.py                       │ exports/ ancré sur la racine du projet au lieu du répertoire courant                                                                                             │   
-  ├──────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
-  │ scripts/orchestrateur.py             │ Nouveau : pilote Scraper → Extracteur → AnalysteCouleurs → Visualiseur → Exporteur avec vérifications entre chaque étape                                         │   
-  ├──────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
-  │ README_AGENTIQUE.md                  │ Nouveau : description détaillée de la structure (présente dans l'arborescence d'AGENTS.md mais manquante)                                                        │   
-  ├──────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
-  │ AGENTS.md                            │ Arborescence mise à jour avec orchestrateur.py                                                                                                                   │   
-  ├──────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
-  │ pyproject.toml (racine DM1, hors     │ streamlit>=1.68 ajouté aux dépendances                                                                                                                           │   
-  │ config_agentique)                    │                                                                                                                                                                  │   
-  └──────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘   
-                                                                                                                                                                                                                
-                                                                                                                                                                                                                
-  Preuve                                                                                                                                                                                                        
-                                                                                                                                                                                                                
-  python scripts/orchestrateur.py https://pokemondb.net/pokedex/all 60 (avec DM1_AGENTIQUE_ROOT=resultats_agentique, cache déjà amorcé donc zéro requête réseau) termine en code 0 : CSV 60×8, 0 NaN, 60/60    ▂
-  images valides, couleurs.json 60 palettes en minuscules couvrant tout le CSV, 5 PNG dont palettes.png, exports CSV/JSON validés. Les 8 scripts passent py_compile.                                            
-                                                                                                                                                                                                                
-  Une note : le run de vérification a régénéré les résultats dans resultats_agentique/ avec les scripts corrigés — report.md y documente les propositions, maintenant implémentées.                             
-
-
-☑ 9/9 · All todos complete                                                                                                                                                                        Cmd/Alt+\ plan
-─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mistral Large 4[medium] · accept edits ─
->  
-
-
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- › Main conversation
-   Generic (Scraper) [ready] · 8.58k tokens
-   Generic (Extracteur) [ready] · 16.4k tokens
-   Generic (Analyste Couleurs) [ready] · 13.1k tokens
-   Generic (Visualiseur) [ready] · 8.08k tokens
-   Generic (Exporteur) [ready] · 8.42k tokens
-   5 subagents waiting
-~/Documents/Master 1/Chartes/Python/DM1/agentique/config_agentique ⧉                                                                                                     usage ▏      0% · ctx █▎     86.1k/400k
-
+  │ Fichier                              │ Changement                                                                                                                                                       │
+  │ scripts/config.py                    │ Racine des sorties paramétrable via DM1_AGENTIQUE_ROOT, défaut = config_agentique (les sorties ne sortent plus du dossier)                                       │
+  │ scripts/extraire_fiches.py           │ Nom lu via <main><h1> (fix du KeyError: 'Name'), get_text(" ", strip=True) (texte lisible, regex de génération fonctionnelle), argument n optionnel pour ne      │
+  │                                      │ retenir que les n Pokémon choisis                                                                                                                                │
+  │ scripts/couleurs.py                  │ convert("RGB") après quantize (fix du TypeError), filtre du fond blanc corrigé (min(c) > fond exclu), clés JSON en minuscules                                    │
+  │ scripts/visualiser.py                │ Génère désormais palettes.png (planche illustrations + palettes, nom fixe exigé par le skill)                                                                    │
+  │ scripts/app.py                       │ exports/ ancré sur la racine du projet au lieu du répertoire courant                                                                                             │
+  │ scripts/orchestrateur.py             │ Nouveau : pilote Scraper → Extracteur → AnalysteCouleurs → Visualiseur → Exporteur avec vérifications entre chaque étape 
+  │ README_AGENTIQUE.md                  │ Nouveau : description détaillée de la structure (présente dans l'arborescence d'AGENTS.md mais manquante)                                                        │
+  │ AGENTS.md                            │ Arborescence mise à jour avec orchestrateur.py                                                                                                                   │
+  │ pyproject.toml (racine DM1, hors     │ streamlit>=1.68 ajouté aux dépendances                                                                                                                           │
+  │ config_agentique) 
