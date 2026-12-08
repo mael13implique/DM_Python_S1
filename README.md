@@ -107,16 +107,4 @@ prompt: "
 
 *amélioration de la structure*
 
-Comme l'indique le prompt précédent, j'ai demandé à Vibe de me proposer un rapport sur les améliorations possibles de la structure agentique. Voici un tableau des améiorations que j'ai ensuite fait appliquer.
-
-                                                                                                                                                                                                                
-  │ Fichier  | Changement                                                                                                                                                       │ scripts/config.py                    │ Racine des sorties paramétrable via DM1_AGENTIQUE_ROOT, défaut = config_agentique (les sorties ne sortent plus du dossier)                                       
-  │ scripts/extraire_fiches.py           │ Nom lu via <main><h1> (fix du KeyError: 'Name'), get_text(" ", strip=True) (texte lisible, regex de génération fonctionnelle), argument n optionnel pour ne retenir que les n Pokémon choisis 
-  │ scripts/couleurs.py                  │ convert("RGB") après quantize (fix du TypeError), filtre du fond blanc corrigé (min(c) > fond exclu), clés JSON en minuscules                                    
-  │ scripts/visualiser.py                │ Génère désormais palettes.png (planche illustrations + palettes, nom fixe exigé par le skill)                                                                    
-  │ scripts/app.py                       │ exports/ ancré sur la racine du projet au lieu du répertoire courant                                                                                             
-  │ scripts/orchestrateur.py             │ Nouveau : pilote Scraper → Extracteur → AnalysteCouleurs → Visualiseur → Exporteur avec vérifications entre chaque étape 
-  │ README_AGENTIQUE.md                  │ Nouveau : description détaillée de la structure (présente dans l'arborescence d'AGENTS.md mais manquante)                                                        
-  │ AGENTS.md                            │ Arborescence mise à jour avec orchestrateur.py                                                                                                                   
-  │ pyproject.toml (racine DM1, hors     │ streamlit>=1.68 ajouté aux dépendances                                                                                                                           
-  │ config_agentique) 
+Comme l'indique le prompt précédent, j'ai demandé à Vibe de me proposer un rapport sur les améliorations possibles de la structure agentique. La première version de la structure est visible dans un commit du 7 décembre: ajout structure agentique, la version améliorée est celle présente actuellement !
